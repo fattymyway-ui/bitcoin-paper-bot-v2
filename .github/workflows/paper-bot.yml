@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Test parallel strategy settlement
+        run: python -m unittest test_parallel_bot.py
+
       - name: Run Bitcoin paper bot
         run: python bot.py
 
@@ -38,8 +41,11 @@ jobs:
         run: |
           git config user.name "paper-bot[bot]"
           git config user.email "paper-bot[bot]@users.noreply.github.com"
-          git add data/state.json data/parallel_state.json
-          if [ -f data/parallel_journal.csv ]; then
+          git add data/state.json
+          if [ -f data/parallel_v3_state.json ]; then
+            git add data/parallel_v3_state.json
+          fi
+          if [ -f data/parallel_v3_journal.csv ]; then
             git add data/parallel_journal.csv
           fi
           if [ -f data/journal.csv ]; then

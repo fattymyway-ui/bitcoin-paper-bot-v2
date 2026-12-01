@@ -27,11 +27,23 @@ class ParallelBotTests(unittest.TestCase):
     def test_independent_settlement(self):
         p.advance(self.state, candles(), 101.0, self.current, self.current)
         later = self.current + timedelta(minutes=15)
-        rows = p.advance(self.state, candles(), 102.0, later, later)
+        with patch.object(p, "expiry_close", return_value=102.0):
+            rows = p.advance(self.state, candles(), 102.0, later + timedelta(minutes=1), later + timedelta(minutes=1))
         self.assertEqual(len(rows), 2)
         self.assertEqual(self.state["portfolios"]["momentum"]["balance"], 1008.0)
         self.assertEqual(self.state["portfolios"]["mean_reversion"]["balance"], 990.0)
         self.assertEqual({r["strategy"] for r in rows}, set(p.STRATEGIES))
+
+    def test_missing_expiry_candle_is_void(self):
+        trade = {"created_at": self.current.isoformat(), "entry_price": 100.0, "direction": "UP"}
+        with patch.object(p, "expiry_close", return_value=None):
+            row = p.settle_at_expiry(trade, self.current + timedelta(minutes=16), {})
+        self.assertEqual(row["outcome"], "VOID")
+        self.assertEqual(row["pnl"], 0)
+
+    def test_not_settled_before_minute_close(self):
+        trade = {"created_at": self.current.isoformat(), "entry_price": 100.0, "direction": "UP"}
+        self.assertIsNone(p.settle_at_expiry(trade, self.current + timedelta(minutes=15, seconds=30), {}))
 
     def test_daily_limit_each_portfolio(self):
         for portfolio in self.state["portfolios"].values():
