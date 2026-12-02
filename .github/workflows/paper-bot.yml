@@ -46,7 +46,7 @@ jobs:
             git add data/parallel_v3_state.json
           fi
           if [ -f data/parallel_v3_journal.csv ]; then
-            git add data/parallel_journal.csv
+            git add data/parallel_v3_journal.csv
           fi
           if [ -f data/journal.csv ]; then
             git add data/journal.csv
