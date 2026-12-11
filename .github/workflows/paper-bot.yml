@@ -3,6 +3,7 @@ name: Bitcoin Paper Bot V2
 on:
   workflow_dispatch:
   schedule:
+    # GitHub scheduled runs are best-effort, not a guaranteed 5-minute timer.
     - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
 
 permissions:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   paper-trading:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
 
     steps:
       - name: Checkout repository
@@ -31,27 +32,73 @@ jobs:
       - name: Test parallel strategy settlement
         run: python -m unittest test_parallel_bot.py
 
-      - name: Run Bitcoin paper bot
+      # Run V3 first. An error in the legacy single-strategy bot must not
+      # prevent V3 from settling its pending positions.
+      - name: Run parallel paper strategies (V3)
+        id: parallel
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if python parallel_bot.py; then
+              exit 0
+            fi
+            echo "::warning::V3 attempt ${attempt} failed"
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 10)); fi
+          done
+          echo "::error::V3 failed after 3 attempts"
+          exit 1
+
+      - name: Run legacy Bitcoin paper bot (non-blocking)
+        if: steps.parallel.outcome == 'success'
+        continue-on-error: true
         run: python bot.py
 
-      - name: Run parallel paper strategies
-        run: python parallel_bot.py
-
       - name: Save trading records
+        if: steps.parallel.outcome == 'success'
+        shell: bash
         run: |
           git config user.name "paper-bot[bot]"
           git config user.email "paper-bot[bot]@users.noreply.github.com"
-          git add data/state.json
-          if [ -f data/parallel_v3_state.json ]; then
-            git add data/parallel_v3_state.json
-          fi
+          git add data/parallel_v3_state.json
           if [ -f data/parallel_v3_journal.csv ]; then
             git add data/parallel_v3_journal.csv
+          fi
+          if [ -f data/state.json ]; then
+            git add data/state.json
           fi
           if [ -f data/journal.csv ]; then
             git add data/journal.csv
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Update paper trading records"
-            git push
+            # Scheduled runs can race with repository updates. Retry a safe
+            # rebase instead of silently losing the V3 journal and state.
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              echo "::warning::Push attempt ${attempt} failed; rebasing"
+              git fetch origin main
+              git rebase origin/main || {
+                echo "::error::Rebase conflict; refusing to overwrite trading data"
+                git rebase --abort || true
+                exit 1
+              }
+              sleep 5
+            done
+            echo "::error::Could not persist trading records"
+            exit 1
           fi
+
+      - name: Print V3 state freshness
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/parallel_v3_state.json")
+          if p.exists():
+              s = json.loads(p.read_text())
+              for name, portfolio in s.get("portfolios", {}).items():
+                  print(f"{name}: last_run={portfolio.get('last_run')}, pending={len(portfolio.get('pending', []))}, balance={portfolio.get('balance')}")
+          else:
+              print("V3 state file missing")
+          PY
