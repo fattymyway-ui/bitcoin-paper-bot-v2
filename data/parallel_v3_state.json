@@ -2,30 +2,24 @@
   "started_at": "2026-12-01T19:58:07.045968+00:00",
   "portfolios": {
     "momentum": {
-      "balance": 970.0,
-      "pending": [
-        {
-          "created_at": "2026-12-11T20:18:06.371295+00:00",
-          "direction": "DOWN",
-          "entry_price": 46471.57
-        }
-      ],
+      "balance": 960.0,
+      "pending": [],
       "last_signal_candle": 1797019800,
-      "trade_day": "2026-12-11",
-      "trades_today": 2,
-      "loss_today": 10.0,
-      "last_direction": "DOWN",
-      "last_run": "2026-12-11T20:18:06.657251+00:00"
+      "trade_day": "2026-12-12",
+      "trades_today": 0,
+      "loss_today": 0.0,
+      "last_direction": "NO_TRADE",
+      "last_run": "2026-12-12T10:35:07.293050+00:00"
     },
     "mean_reversion": {
       "balance": 1010.0,
       "pending": [],
       "last_signal_candle": 1796961000,
-      "trade_day": "2026-12-11",
-      "trades_today": 1,
+      "trade_day": "2026-12-12",
+      "trades_today": 0,
       "loss_today": 0.0,
       "last_direction": "NO_TRADE",
-      "last_run": "2026-12-11T20:18:06.657251+00:00"
+      "last_run": "2026-12-12T10:35:07.293050+00:00"
     }
   }
 }
