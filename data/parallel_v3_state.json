@@ -2,36 +2,30 @@
   "started_at": "2026-12-01T19:58:07.045968+00:00",
   "portfolios": {
     "momentum": {
-      "balance": 920.0,
+      "balance": 928.0,
       "pending": [
         {
-          "created_at": "2026-12-22T20:59:43.849451+00:00",
-          "direction": "UP",
-          "entry_price": 46971.97
-        }
-      ],
-      "last_signal_candle": 1797972600,
-      "trade_day": "2026-12-22",
-      "trades_today": 1,
-      "loss_today": 0.0,
-      "last_direction": "UP",
-      "last_run": "2026-12-22T20:59:44.637367+00:00"
-    },
-    "mean_reversion": {
-      "balance": 1002.0,
-      "pending": [
-        {
-          "created_at": "2026-12-22T20:59:43.849451+00:00",
+          "created_at": "2026-12-23T01:05:56.057387+00:00",
           "direction": "DOWN",
-          "entry_price": 46971.97
+          "entry_price": 47378.66
         }
       ],
-      "last_signal_candle": 1797972600,
-      "trade_day": "2026-12-22",
+      "last_signal_candle": 1797987600,
+      "trade_day": "2026-12-23",
       "trades_today": 1,
       "loss_today": 0.0,
       "last_direction": "DOWN",
-      "last_run": "2026-12-22T20:59:44.637367+00:00"
+      "last_run": "2026-12-23T01:05:57.218946+00:00"
+    },
+    "mean_reversion": {
+      "balance": 992.0,
+      "pending": [],
+      "last_signal_candle": 1797972600,
+      "trade_day": "2026-12-23",
+      "trades_today": 0,
+      "loss_today": 0.0,
+      "last_direction": "NO_TRADE",
+      "last_run": "2026-12-23T01:05:57.218946+00:00"
     }
   }
 }
