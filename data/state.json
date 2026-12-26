@@ -1,11 +1,17 @@
 {
   "balance": 966.0,
-  "pending": [],
-  "last_signal_candle": 1798273500,
+  "pending": [
+    {
+      "created_at": "2026-12-26T22:53:01.282573+00:00",
+      "direction": "UP",
+      "entry_price": 49201.18
+    }
+  ],
+  "last_signal_candle": 1798325100,
   "trade_day": "2026-12-26",
-  "trades_today": 1,
+  "trades_today": 2,
   "loss_today": 0.0,
-  "last_run": "2026-12-26T19:24:01.986693+00:00",
-  "last_btc_price": 49442.55,
-  "last_direction": "NO_TRADE"
+  "last_run": "2026-12-26T22:53:03.244567+00:00",
+  "last_btc_price": 49201.18,
+  "last_direction": "UP"
 }
