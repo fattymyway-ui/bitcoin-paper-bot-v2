@@ -2,10 +2,10 @@
   "balance": 966.0,
   "pending": [],
   "last_signal_candle": 1798544400,
-  "trade_day": "2026-12-29",
-  "trades_today": 2,
+  "trade_day": "2026-12-30",
+  "trades_today": 0,
   "loss_today": 0.0,
-  "last_run": "2026-12-29T19:11:33.099061+00:00",
-  "last_btc_price": 47861.73,
+  "last_run": "2026-12-30T00:33:49.813682+00:00",
+  "last_btc_price": 48001.52,
   "last_direction": "NO_TRADE"
 }
