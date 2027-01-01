@@ -9,7 +9,7 @@
       "trades_today": 0,
       "loss_today": 0.0,
       "last_direction": "NO_TRADE",
-      "last_run": "2027-01-01T02:43:21.456728+00:00"
+      "last_run": "2027-01-01T10:15:04.861801+00:00"
     },
     "mean_reversion": {
       "balance": 976.0,
@@ -19,7 +19,7 @@
       "trades_today": 0,
       "loss_today": 0.0,
       "last_direction": "NO_TRADE",
-      "last_run": "2027-01-01T02:43:21.456728+00:00"
+      "last_run": "2027-01-01T10:15:04.861801+00:00"
     }
   }
 }
